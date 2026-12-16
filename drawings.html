@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<title>All pictures of the site</title>
+<style>body{margin:0;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}div{aspect-ratio:4/3;overflow:hidden}div.w{grid-column:span 5;aspect-ratio:16/7}svg,.art{width:100%;height:100%;display:block;object-fit:cover}</style>
+<body>
+<script src="js/art.js"></script>
+<script src="js/art-rides.js"></script>
+<script>
+  const one = (h, c = '') => `<div class="${c}">${h}</div>`;
+  document.body.innerHTML =
+    ['biryani', 'khichuri', 'friedrice', 'noodles', 'kebab', 'fuchka', 'mishti', 'tea', 'burger', 'lassi', 'tehari', 'chickenfry', 'jilapi', 'beefburger', 'borhani'].map((n) => one(Art.food(n))).join('') +
+    ['potato', 'onion', 'eggs', 'rice', 'oil', 'honey', 'water', 'tomato', 'chilli', 'banana', 'mango', 'lentils', 'milk', 'fish', 'teapack', 'biscuits', 'shampoo'].map((n) => one(Art.grocery(n))).join('') +
+    ['hardinge', 'lalonshah', 'gk', 'park', 'lalon', 'kuthibari', 'memorial'].map((n) => one(Art.place(n))).join('') +
+    [0, 1, 2].map((n) => one(Art.room(n))).join('') + one(Art.parlor()) + ['carousel', 'train', 'boat', 'castle', 'cars'].map((n) => one(Art.ride(n))).join('') + '<div></div><div></div><div></div><div></div>' +
+    ['river', 'spread', 'wheel'].map((n) => one(Art[n](), 'w')).join('');
+</script>
+</body>
+</html>
