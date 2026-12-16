@@ -1,0 +1,92 @@
+/* Explore Kushtia and the tours */
+.explore-page { padding-top: 24px; }
+.explore-page .group + .group { margin-top: var(--space-section); }
+.explore-page .group > h2 { font-size: var(--size-h2); }
+
+/* ---------- Places ---------- */
+#spots > .chips { margin: 14px 0 26px; }
+.area + .area { margin-top: 36px; }
+.area h3 { font: var(--display-weight) 1.4rem/1.25 var(--font-display); font-stretch: var(--display-stretch); }
+.area > p { color: var(--color-text-soft); margin: 2px 0 14px; }
+.spots { display: grid; gap: 24px 18px; }
+.spot { position: relative; min-width: 0; }
+.spot .pic { aspect-ratio: 3 / 2; border-radius: var(--corner-card); }
+.spot .pic .art { transition: transform 0.8s var(--ease); }
+.spot:hover .pic .art { transform: scale(1.03); }
+.spot-text { padding-top: 12px; }
+.spot h3 { font: 700 1.24rem/1.25 var(--font-body); }
+.spot h3 a::after { content: ''; position: absolute; inset: 0; border-radius: var(--corner-card); }
+.spot p { color: var(--color-text-soft); line-height: 1.4; margin-top: 2px; }
+@media (max-width: 599px) { /* picture beside the text, so the list stays short */
+  .spot { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 14px; align-items: center; }
+  .spot .pic { aspect-ratio: 1; }
+  .spot-text { padding: 0; }
+  .spots { gap: 16px; }
+}
+@media (min-width: 600px) { .spots { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); } }
+
+/* ---------- Wide dark bands: the two bridges, and help at the end ---------- */
+.band { display: grid; margin: 36px 0; border-radius: var(--corner-big); overflow: hidden; background: var(--color-secondary); color: var(--color-on-secondary); }
+.band-pic { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; min-height: 190px; }
+.band-pic > div { position: relative; overflow: hidden; }
+.band-pic .art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.band-text { padding: 24px; align-self: center; }
+.band h2, .band h3 { color: inherit; font: var(--display-weight) var(--size-h2)/1.15 var(--font-display); font-stretch: var(--display-stretch); text-wrap: balance; }
+.band p { margin: 8px 0 16px; max-width: 46ch; line-height: 1.5; opacity: 0.9; }
+.band .btn { justify-self: start; }
+.help { margin: var(--space-section) 0 0; }
+.help p { margin-bottom: 0; }
+.help > .btn { margin: 0 24px 24px; }
+@media (min-width: 720px) {
+  .band { grid-template-columns: 1.25fr 1fr; }
+  .band-pic { min-height: 320px; }
+  .band-text { padding: 36px; }
+  .help { grid-template-columns: 1fr auto; align-items: center; }
+  .help > .btn { margin: 0 36px; }
+}
+
+/* ---------- Getting around ---------- */
+.rides { display: grid; gap: 28px 48px; }
+.ride h3 { font-size: 1.24rem; line-height: 1.3; }
+.ride p { color: var(--color-text-soft); margin-bottom: 10px; }
+.ride li { display: flex; justify-content: space-between; gap: 14px; padding: 12px 0; border-top: 1px solid var(--color-line); }
+.ride b { font-weight: 600; }
+@media (min-width: 720px) { .rides { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- Plan your trip ---------- */
+.planner { display: grid; background: var(--color-soft); border-radius: var(--corner-big); padding: 22px 18px; gap: 28px; }
+.planner fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.planner fieldset + fieldset { margin-top: 24px; }
+.planner legend { font-weight: 700; font-size: 1.14rem; margin-bottom: 10px; }
+.planner legend small { font-weight: 450; color: var(--color-text-soft); }
+.result { background: var(--color-card); border-radius: var(--corner-card); padding: 20px 18px; align-self: start; }
+.result h3 { font: var(--display-weight) 1.7rem/1.2 var(--font-display); font-stretch: var(--display-stretch); text-wrap: balance; }
+.day { margin-top: 20px; }
+.day h4 { font-size: 1.08rem; line-height: 1.35; margin-bottom: 6px; }
+.day ol { margin: 0; padding: 0; list-style: none; }
+.day li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; padding: 9px 0; border-top: 1px solid var(--color-line); line-height: 1.4; }
+.day time { color: var(--color-text-soft); white-space: nowrap; }
+.day a { display: block; width: fit-content; font-weight: 600; color: var(--color-link); text-decoration: underline; text-underline-offset: 3px; padding-block: 3px; }
+.result .small { margin-top: 10px; }
+@media (min-width: 900px) { .planner { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); padding: 32px; gap: 40px; } .result { padding: 26px 28px; } }
+
+/* ---------- Tours ---------- */
+.packs { display: grid; gap: 18px; }
+.tour .inside { display: grid; gap: 6px; margin-top: 12px; }
+.tour .inside li { display: flex; gap: 8px; line-height: 1.35; }
+.tour .inside .icon { width: 18px; height: 18px; margin-top: 2px; flex: none; color: var(--color-text-soft); }
+.tour .with a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--color-line); }
+.tour .with a:hover { text-decoration-color: currentColor; }
+@media (min-width: 960px) { /* cards beside each other */
+  .packs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .packs .tour { display: flex; flex-direction: column; }
+  .packs .tour .pic { height: auto; min-height: 0; aspect-ratio: 16 / 10; }
+  .packs .tour .room-text { flex: 1; }
+}
+
+/* ---------- One place ---------- */
+.room-info .story { color: var(--color-text); margin-top: 14px; max-width: 60ch; }
+.known { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; margin: 22px 0; }
+.known li { display: flex; gap: 12px; line-height: 1.35; color: var(--color-text-soft); }
+.known .icon { flex: none; color: var(--color-secondary); margin-top: 2px; }
+.known b { display: block; font-weight: 600; color: var(--color-text); }

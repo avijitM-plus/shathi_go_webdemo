@@ -1,0 +1,60 @@
+/* ALL colours, fonts, spaces, corners and shadows of the demo.
+   Change a value here and every page changes.
+   --brand-primary and --brand-secondary are what the admin panel can replace. */
+
+:root {
+  /* Both scripts in one family, so English and Bangla look like one design */
+  --font-body: 'Anek Bangla', 'Hind Siliguri', system-ui, sans-serif;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 72px;
+  --page-width: 1240px;
+  --page-side: clamp(16px, 4vw, 40px);
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --fast: 0.18s;
+  --slow: 0.7s;
+}
+
+:root {
+  --font-display: 'Anek Bangla', 'Hind Siliguri', system-ui, sans-serif;
+  --display-weight: 750;
+  --display-stretch: 88%;
+  --display-track: -0.012em;
+
+  --color-page: #ffffff;
+  --color-card: #ffffff;
+  --color-soft: #f3f5f1;
+  --color-text: #16241c;
+  --color-text-soft: #58665d;
+  --color-line: #dfe4dc;
+  --color-primary: var(--brand-primary, #12805c);
+  --color-on-primary: var(--brand-on-primary, #ffffff);
+  --color-secondary: var(--brand-secondary, #0d3327);
+  --color-on-secondary: #ffffff;
+  --color-offer: #c8301c;
+  --color-star: #ffc01e; /* stars of reviews are yellow with every brand colour */
+  --color-link: var(--color-secondary);
+
+  --size-hero: clamp(2.1rem, 4.6vw, 3.9rem);
+  --size-h2: clamp(1.5rem, 2.5vw, 2.1rem);
+  --size-h3: 1.12rem;
+
+  --corner-button: 12px;
+  --corner-card: 16px;
+  --corner-big: 24px;
+  --shadow-card: 0 1px 2px rgb(22 36 28 / 0.06), 0 8px 24px -14px rgb(22 36 28 / 0.25);
+  --shadow-float: 0 18px 50px -14px rgb(22 36 28 / 0.4);
+  --space-section: clamp(36px, 5vw, 60px);
+}
+
+/* Bangla letters are taller and must not be squeezed */
+html[lang='bn'] {
+  --display-track: 0;
+}

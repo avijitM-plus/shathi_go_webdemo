@@ -1,0 +1,50 @@
+/* Photos and videos: tiles and the large view. For the Kids Zone and the gallery */
+
+/* ---------- Moving parts of the drawings (in place of real clips) ---------- */
+@keyframes bob { from { transform: translateY(-9px); } to { transform: translateY(11px); } }
+@keyframes pass { to { transform: translateX(-400px); } }
+@keyframes shake { from { transform: translateY(0); } to { transform: translateY(-2px); } }
+@keyframes puff { from { transform: translate(0, 0); opacity: 0.9; } to { transform: translate(-70px, -74px); opacity: 0; } }
+@keyframes swing { from { transform: rotate(24deg); } to { transform: rotate(-24deg); } }
+@keyframes jump { from { transform: translateY(6px); } to { transform: translateY(-40px); } }
+@keyframes glide { from { transform: translateX(-26px); } to { transform: translateX(26px); } }
+.bob { animation: bob 1.8s ease-in-out infinite alternate; }
+.pass { animation: pass 12s linear infinite; }
+.roll { animation: turn 2.4s linear infinite; }
+.shake { animation: shake 0.35s ease-in-out infinite alternate; }
+.puff { animation: puff 3.3s ease-out infinite; }
+.swing { animation: swing 2.1s ease-in-out infinite alternate; }
+.jump { animation: jump 0.62s cubic-bezier(0.2, 0.6, 0.4, 1) infinite alternate; }
+.glide { animation: glide 5s ease-in-out infinite alternate; }
+.media :is(.mv, .spin, .cabin) { animation-play-state: paused; }
+.media.clip.seen :is(.mv, .spin, .cabin) { animation-play-state: running; }
+.no-videos .media.clip.seen :is(.mv, .spin, .cabin) { animation-play-state: paused; }
+.media .spin, .media .cabin { animation-duration: 22s; }
+@keyframes clip-pan { from { transform: scale(1) translate(0, 0); } to { transform: scale(1.09) translate(-2%, -1.5%); } }
+.media.clip .art { transform-origin: center; }
+.media.clip.seen .art { animation: clip-pan 7s ease-in-out infinite alternate; }
+.no-videos .media.clip.seen .art { animation-play-state: paused; }
+
+/* ---------- Tiles ---------- */
+.media { position: absolute; inset: 0; }
+.media .art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tile-media { position: relative; display: block; width: 100%; overflow: hidden; border-radius: var(--corner-card); background: var(--color-soft); text-align: left; }
+.play { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: rgb(255 255 255 / 0.94); color: #16241c; box-shadow: 0 4px 18px rgb(0 0 0 / 0.25); }
+.many { position: absolute; left: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px 4px 8px; border-radius: 999px; background: rgb(8 22 16 / 0.82); color: #fff; font-weight: 600; font-size: 0.94rem; }
+.many .icon { width: 17px; height: 17px; }
+
+/* ---------- Large view ---------- */
+.viewer { overflow: auto; }
+.stage { position: relative; flex: none; aspect-ratio: 4 / 3; max-height: 62dvh; background: #0b1511; overflow: hidden; touch-action: pan-y; }
+/* A photo with a known shape is shown whole */
+.stage { container-type: size; }
+.stage .whole { margin: auto; width: min(100cqw, 100cqh * var(--shape)); aspect-ratio: var(--shape); inset: 0; height: auto; max-height: 100%; }
+.stage .start { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stage .here { position: absolute; inset: 0; display: grid; place-items: center; padding: 20px; text-align: center; background: rgb(8 22 16 / 0.88); color: #fff; }
+.viewer-foot { padding: 16px 20px calc(20px + env(safe-area-inset-bottom)); }
+.viewer-turn { display: flex; align-items: center; gap: 8px; }
+.viewer-turn > div { flex: 1; min-width: 0; }
+.viewer-turn h2 { font-size: 1.5rem; line-height: 1.2; }
+.viewer-turn .round { background: var(--color-soft); flex: none; }
+.viewer-foot p { color: var(--color-text-soft); line-height: 1.45; margin-top: 4px; }
+@media (min-width: 720px) { .sheet-box.viewer { width: 820px; } .stage { aspect-ratio: 16 / 10; } }

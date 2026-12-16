@@ -1,0 +1,26 @@
+/* Kids Zone: rides and videos */
+
+/* ---------- Rides ---------- */
+.kid-part { padding-top: 28px; }
+.kid-part .section-head { align-items: center; margin-bottom: 6px; flex-wrap: nowrap; }
+.kid-part .section-head .btn { flex: none; }
+.ask { color: var(--color-text-soft); margin-bottom: 10px; }
+.kid-rides { display: grid; gap: 28px 20px; margin-top: 22px; }
+.kid-ride .tile-media { aspect-ratio: 4 / 3; }
+.kid-text { padding-top: 14px; }
+.kid-text h3 { font-size: 1.3rem; line-height: 1.25; }
+.kid-text p { color: var(--color-text-soft); line-height: 1.45; margin-top: 2px; }
+.kid-foot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-top: 8px; }
+.kid-foot .age { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+.kid-foot .age .icon { width: 21px; height: 21px; color: var(--color-text-soft); }
+.kid-foot .price { font-size: 1.3rem; }
+@media (min-width: 620px) { .kid-rides { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1000px) { .kid-rides { grid-template-columns: repeat(3, 1fr); gap: 36px 24px; } }
+
+/* ---------- Videos that staff post: upright ones from a phone, wide ones from YouTube ---------- */
+.feed { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; grid-auto-flow: dense; }
+.post { aspect-ratio: 3 / 4; }
+.post.broad { grid-column: span 2; aspect-ratio: 16 / 10; }
+.post::after { content: ''; position: absolute; inset: 45% 0 0; background: linear-gradient(0deg, rgb(6 24 18 / 0.86), transparent); }
+.post-name { position: absolute; z-index: 1; left: 14px; right: 14px; bottom: 12px; color: #fff; font-weight: 600; line-height: 1.3; font-size: 1.04rem; }
+@media (min-width: 800px) { .feed { grid-template-columns: repeat(4, 1fr); gap: 18px; } .post.broad { aspect-ratio: auto; height: 100%; } }
